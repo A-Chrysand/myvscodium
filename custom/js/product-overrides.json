@@ -1,0 +1,29 @@
+{
+  "nameShort": "vscodium-js",
+  "nameLong": "vscodium-js",
+  "applicationName": "vscodium-js",
+  "dataFolderName": ".vscodium-js",
+  "quality": "stable",
+  "urlProtocol": "vscodium-js",
+  "serverApplicationName": "vscodium-js-server",
+  "serverDataFolderName": ".vscodium-js-server",
+  "win32AppUserModelId": "MyVSCodium.JS",
+  "win32DirName": "vscodium-js",
+  "win32MutexName": "vscodium-js",
+  "win32NameVersion": "vscodium-js",
+  "win32RegValueName": "vscodium-js",
+  "win32ShellNameShort": "vscodium-js",
+  "win32AppId": "{{A8F76F2D-552A-553D-B440-50968C97EF66}",
+  "win32x64AppId": "{{A8F76F2D-552A-553D-B440-50968C97EF66}",
+  "win32UserAppId": "{{43DAB8EF-4359-5EE6-B9FB-08539AC74A2D}",
+  "win32x64UserAppId": "{{43DAB8EF-4359-5EE6-B9FB-08539AC74A2D}",
+  "win32VersionedUpdate": false,
+  "tunnelApplicationName": "vscodium-js-tunnel",
+  "win32TunnelServiceMutex": "vscodium-js-tunnelservice",
+  "win32TunnelMutex": "vscodium-js-tunnel",
+  "win32ContextMenu": {
+    "x64": {
+      "clsid": "770E66FF-CC7C-5BD3-B31F-DE26B9796D87"
+    }
+  }
+}

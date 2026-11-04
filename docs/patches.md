@@ -22,7 +22,7 @@ VSCodium forks this into `@vscodium/policy-watcher`, which takes a separate
 createWatcher('VSCodium', this.productName, ...)
 ```
 
-Because VSCodium sets `product.nameLong = 'VSCodium'` (via `prepare_vscode.sh`),
+Because VSCodium sets `product.nameLong = 'VSCodium'` (via `prepare_myapp_vscode.sh`),
 `this.productName` resolves to `'VSCodium'` at runtime. Therefore, the final
 Windows registry key that VSCodium reads policies from is:
 

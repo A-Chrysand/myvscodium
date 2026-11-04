@@ -1,0 +1,29 @@
+{
+  "nameShort": "vscodium-clang",
+  "nameLong": "vscodium-clang",
+  "applicationName": "vscodium-clang",
+  "dataFolderName": ".vscodium-clang",
+  "quality": "stable",
+  "urlProtocol": "vscodium-clang",
+  "serverApplicationName": "vscodium-clang-server",
+  "serverDataFolderName": ".vscodium-clang-server",
+  "win32AppUserModelId": "MyVSCodium.Clang",
+  "win32DirName": "vscodium-clang",
+  "win32MutexName": "vscodium-clang",
+  "win32NameVersion": "vscodium-clang",
+  "win32RegValueName": "vscodium-clang",
+  "win32ShellNameShort": "vscodium-clang",
+  "win32AppId": "{{FCEECA72-7B6D-5D23-9CC2-9624B18BF4A8}",
+  "win32x64AppId": "{{FCEECA72-7B6D-5D23-9CC2-9624B18BF4A8}",
+  "win32UserAppId": "{{7A5E69D5-6AF8-5DD8-B45E-7C09CFF39620}",
+  "win32x64UserAppId": "{{7A5E69D5-6AF8-5DD8-B45E-7C09CFF39620}",
+  "win32VersionedUpdate": false,
+  "tunnelApplicationName": "vscodium-clang-tunnel",
+  "win32TunnelServiceMutex": "vscodium-clang-tunnelservice",
+  "win32TunnelMutex": "vscodium-clang-tunnel",
+  "win32ContextMenu": {
+    "x64": {
+      "clsid": "F5850750-60DD-56C4-AEF1-9DFCD387609B"
+    }
+  }
+}
