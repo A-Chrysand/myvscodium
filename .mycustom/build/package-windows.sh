@@ -2,9 +2,9 @@
 
 set -e -o pipefail
 
-cd "$( dirname "${BASH_SOURCE[0]}" )/.."
+cd "$( dirname "${BASH_SOURCE[0]}" )/../.."
 
-node custom/myapp.cjs check
+node .mycustom/build/myapp.cjs check
 
 if [[ ! "${RELEASE_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "A stable RELEASE_VERSION from the build step is required." >&2

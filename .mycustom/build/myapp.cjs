@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(__dirname, '../..');
+const brandsRoot = path.resolve(__dirname, '../brands');
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
 function readJson(file) {
@@ -31,11 +32,18 @@ function pngFromIcon(icon) {
   return images.sort((a, b) => b.width - a.width)[0].data;
 }
 
+function listVariants() {
+  return fs.readdirSync(brandsRoot, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
+    .map(entry => entry.name).sort();
+}
+
 function loadProfile(variant) {
-  assert.ok(['clang', 'js'].includes(variant), 'MYAPP_VARIANT must be clang or js');
-  const directory = path.join(__dirname, variant);
+  assert.ok(typeof variant === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(variant) && listVariants().includes(variant), 'Unknown MYAPP_VARIANT');
+  const directory = path.join(brandsRoot, variant);
   const product = readJson(path.join(directory, 'product-overrides.json'));
-  const name = `vscodium-${variant}`;
+  const name = product.applicationName;
+  assert.ok(typeof name === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(name) && !/^(con|prn|aux|nul|com\d|lpt\d)$/.test(name), 'Invalid applicationName');
   for (const key of ['nameShort', 'nameLong', 'applicationName']) {
     assert.equal(product[key], name, `Unexpected ${key} for ${variant}`);
   }
@@ -136,7 +144,7 @@ function verifyBuild(outputRoot, profile) {
 
 function main() {
   const command = process.argv[2];
-  assert.ok(['check', 'apply', 'verify'].includes(command), 'Usage: node custom/myapp.cjs check|apply|verify');
+  assert.ok(['check', 'apply', 'verify'].includes(command), 'Usage: node .mycustom/build/myapp.cjs check|apply|verify');
   const profile = loadProfile(process.env.MYAPP_VARIANT);
   validateEnvironment(profile);
   if (command === 'apply') {
@@ -147,7 +155,7 @@ function main() {
   console.log(`MyApp ${command}: ${profile.name}`);
 }
 
-module.exports = { loadProfile, validateEnvironment, applyBranding, assertProduct, assertWindowsX64, pngFromIcon };
+module.exports = { listVariants, loadProfile, validateEnvironment, applyBranding, assertProduct, assertWindowsX64, pngFromIcon };
 
 if (require.main === module) {
   try {

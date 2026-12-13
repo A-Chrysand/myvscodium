@@ -2,9 +2,9 @@
 
 set -e -o pipefail
 
-cd "$( dirname "${BASH_SOURCE[0]}" )/.."
+cd "$( dirname "${BASH_SOURCE[0]}" )/../.."
 
-node custom/myapp.cjs check
+node .mycustom/build/myapp.cjs check
 
 if [[ "$( node -p 'process.platform' )" != "win32" ]]; then
   echo "The MyApp builds require a native Windows runner." >&2

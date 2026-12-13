@@ -1,0 +1,1 @@
+# Python >= 3.10. Standard library only; Node.js is required for build checks.

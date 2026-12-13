@@ -127,7 +127,7 @@ jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )
 echo "${jsonTmp}" > product.json && unset jsonTmp
 
 if [[ -n "${MYAPP_VARIANT}" ]]; then
-  node ../custom/myapp.cjs apply
+  node ../.mycustom/build/myapp.cjs apply
 fi
 
 cat product.json

@@ -54,22 +54,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Check custom configuration
+      - name: Check .mycustom/brands/${{ env.MYAPP_VARIANT }} configuration and icon
         run: |
-          node --test custom/myapp.test.cjs
-          node custom/myapp.cjs check
+          node --test .mycustom/build/myapp.test.cjs
+          node .mycustom/build/myapp.cjs check
 
       - name: Compile and package desktop application
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash custom/build-windows.sh
+        run: bash .mycustom/build/build-windows.sh
 
       - name: Verify Windows executable and CLI
         shell: pwsh
-        run: ./custom/verify-windows.ps1
+        run: ./.mycustom/build/verify-windows.ps1
 
       - name: Create ZIP and SHA-256 checksum
-        run: bash custom/package-windows.sh
+        run: bash .mycustom/build/package-windows.sh
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

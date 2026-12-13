@@ -31,10 +31,15 @@ function sourceFixture(t) {
   return { root, original, iconRoot, titleRoot };
 }
 
-for (const variant of ['clang', 'js']) {
+const variants = require('./myapp.cjs').listVariants();
+for (const variant of variants) {
   test(`${variant}: preserve upstream settings, replace all app icons and remove official updates`, t => {
     const fixture = sourceFixture(t);
     const profile = loadProfile(variant);
+    const workflow = fs.readFileSync(path.join(__dirname, '../../.github/workflows', `ci-build-windows-myapp-${variant}.yml`), 'utf8');
+    for (const [key, value] of Object.entries({ MYAPP_VARIANT: variant, APP_NAME: profile.name, BINARY_NAME: profile.name })) {
+      assert.ok(workflow.split(/\r?\n/).includes(`  ${key}: ${value}`), `Workflow mismatch: ${variant} ${key}`);
+    }
     applyBranding(fixture.root, profile);
     const actual = JSON.parse(fs.readFileSync(path.join(fixture.root, 'product.json'), 'utf8'));
     assertProduct(actual, profile.product);
@@ -56,20 +61,22 @@ for (const variant of ['clang', 'js']) {
 }
 
 test('variants have independent Windows identities, data folders and assets', () => {
-  const clang = loadProfile('clang');
-  const js = loadProfile('js');
+  const profiles = variants.map(loadProfile);
+  function unique(values, key) {
+    assert.equal(new Set(values).size, values.length, `Duplicate ${key}`);
+  }
   for (const key of [
     'nameShort', 'nameLong', 'applicationName', 'dataFolderName', 'urlProtocol',
     'win32AppUserModelId', 'win32MutexName', 'win32DirName', 'win32RegValueName',
     'win32x64AppId', 'win32x64UserAppId', 'serverDataFolderName',
     'tunnelApplicationName', 'win32TunnelMutex', 'win32TunnelServiceMutex'
   ]) {
-    assert.notEqual(clang.product[key], js.product[key], key);
+    unique(profiles.map(p => p.product[key].toLowerCase()), key);
   }
-  assert.notEqual(clang.product.win32ContextMenu.x64.clsid, js.product.win32ContextMenu.x64.clsid);
-  assert.ok(!clang.icon.equals(js.icon));
-  const appIds = [clang, js].flatMap(profile => [profile.product.win32x64AppId, profile.product.win32x64UserAppId]);
-  assert.equal(new Set(appIds).size, 4);
+  unique(profiles.map(p => p.product.win32ContextMenu.x64.clsid.toLowerCase()), 'CLSID');
+  unique(profiles.map(p => p.icon.toString('base64')), 'app.ico');
+  const appIds = profiles.flatMap(profile => [profile.product.win32x64AppId, profile.product.win32x64UserAppId]);
+  unique(appIds, 'AppId');
   for (const id of appIds) {
     assert.match(id, /^\{\{[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}\}$/);
   }

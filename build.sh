@@ -10,7 +10,7 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
 
   export MAX_OLD_SPACE_SIZE="${MAX_OLD_SPACE_SIZE:-8192}"
 
-  . prepare_myapp_vscode.sh
+  . .mycustom/build/prepare_myapp_vscode.sh
 
   cd vscode || { echo "'vscode' dir not found"; exit 1; }
 
