@@ -1,0 +1,1 @@
+如果你想更换vscodium 编辑器默认背景（灰色珊瑚状图标），那么可以替换`src\stable\src\vs\workbench\browser\parts\editor\media`目录下的svg文件。
