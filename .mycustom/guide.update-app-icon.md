@@ -39,9 +39,6 @@ node --test .mycustom/build/myapp.test.cjs
 
 ```powershell
 $app = 'D:\Apps\vscodium-js'
-Get-FileHash -Algorithm SHA256 -Path @(
-  '.mycustom/brands/js/app.ico'
-  "$app\resources\app\resources\win32\code.ico"
-  "$app\resources\app\resources\win32\sessions.ico"
-)
+$icons = "$app\resources\app\resources\win32"
+Get-FileHash -Algorithm SHA256 -Path '.mycustom/brands/js/app.ico', "$icons\code.ico", "$icons\sessions.ico"
 ```

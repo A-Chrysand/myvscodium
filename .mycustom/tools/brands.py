@@ -116,8 +116,10 @@ def validate(changes):
             dest = root / path.relative_to(ROOT)
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(content)
-        check = subprocess.run(['node', '--test', (BUILD / 'myapp.test.cjs').relative_to(ROOT)], cwd=root,
-                               capture_output=True, encoding='utf-8', errors='replace')
+        check = subprocess.run(
+            ['node', '--test', (BUILD / 'myapp.test.cjs').relative_to(ROOT)],
+            cwd=root, capture_output=True, encoding='utf-8', errors='replace'
+        )
         if check.returncode:
             raise ValueError('验证失败，未写入。请检查图标、名称及身份是否重复。\n' + check.stdout + check.stderr)
 

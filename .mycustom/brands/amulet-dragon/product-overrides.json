@@ -1,0 +1,29 @@
+{
+  "nameShort": "vscodium-amulet-dragon",
+  "nameLong": "vscodium-amulet-dragon",
+  "applicationName": "vscodium-amulet-dragon",
+  "dataFolderName": ".vscodium-amulet-dragon",
+  "quality": "stable",
+  "urlProtocol": "vscodium-amulet-dragon",
+  "serverApplicationName": "vscodium-amulet-dragon-server",
+  "serverDataFolderName": ".vscodium-amulet-dragon-server",
+  "win32AppUserModelId": "MyVSCodium.amulet-dragon",
+  "win32DirName": "vscodium-amulet-dragon",
+  "win32MutexName": "vscodium-amulet-dragon",
+  "win32NameVersion": "vscodium-amulet-dragon",
+  "win32RegValueName": "vscodium-amulet-dragon",
+  "win32ShellNameShort": "vscodium-amulet-dragon",
+  "win32AppId": "{{7F1025FD-0AA5-400E-9CBC-2C85EEA4FFBF}",
+  "win32x64AppId": "{{7F1025FD-0AA5-400E-9CBC-2C85EEA4FFBF}",
+  "win32UserAppId": "{{92244122-7B17-4654-BCA1-A08CA2858486}",
+  "win32x64UserAppId": "{{92244122-7B17-4654-BCA1-A08CA2858486}",
+  "win32VersionedUpdate": false,
+  "tunnelApplicationName": "vscodium-amulet-dragon-tunnel",
+  "win32TunnelServiceMutex": "vscodium-amulet-dragon-tunnelservice",
+  "win32TunnelMutex": "vscodium-amulet-dragon-tunnel",
+  "win32ContextMenu": {
+    "x64": {
+      "clsid": "950E1930-6885-4AFD-AE2F-575A935E664D"
+    }
+  }
+}

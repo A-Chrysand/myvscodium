@@ -15,9 +15,7 @@
 在目标应用中按 `Ctrl+Shift+P`，运行 **首选项: 打开用户设置(JSON)**（`Preferences: Open User Settings (JSON)`）。将以下属性合并到已有设置中，不要覆盖其他配置。若只对当前项目生效，则改项目的 `.vscode/settings.json`。
 
 ```json
-{
-  "window.title": "${dirty}${activeEditorShort}${separator}${rootName}${separator}星河编辑器"
-}
+{ "window.title": "${dirty}${activeEditorShort}${separator}${rootName}${separator}星河编辑器" }
 ```
 
 保存后，在 `demo` 文件夹中打开已保存的 `main.js`，标题会类似 `main.js - demo - 星河编辑器`。实际分隔符由 `window.titleSeparator` 决定。
@@ -100,11 +98,11 @@
 ```powershell
 $app = 'D:\Apps\Orbit'
 $name = 'vscodium-orbit'
-Get-Content "$app\resources\app\product.json" -Raw -Encoding UTF8 |
-  ConvertFrom-Json | Select-Object nameShort, nameLong, applicationName, dataFolderName
+$product = Get-Content "$app\resources\app\product.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$product | Select-Object nameShort, nameLong, applicationName, dataFolderName
 (Get-Item "$app\$name.exe").VersionInfo | Select-Object FileDescription, ProductName
-Get-Process -Name $name | Where-Object MainWindowHandle -ne 0 |
-  Select-Object ProcessName, MainWindowTitle, Path
+$windows = Get-Process -Name $name | Where-Object MainWindowHandle -ne 0
+$windows | Select-Object ProcessName, MainWindowTitle, Path
 & "$app\bin\$name.cmd" --version
 ```
 

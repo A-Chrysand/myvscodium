@@ -4,8 +4,10 @@ import unicodedata
 
 
 def display_width(text):
-    return sum(2 if unicodedata.east_asian_width(c) in ('W', 'F') else 1
-               for c in text if not unicodedata.combining(c))
+    return sum(
+        2 if unicodedata.east_asian_width(c) in ('W', 'F') else 1
+        for c in text if not unicodedata.combining(c)
+    )
 
 
 def print_table(headers, rows):

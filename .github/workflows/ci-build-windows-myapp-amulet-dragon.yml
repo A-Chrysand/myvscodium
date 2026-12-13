@@ -1,0 +1,83 @@
+name: CI - Build - Windows - MyApp amulet-dragon
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MYAPP_VARIANT: amulet-dragon
+  APP_NAME: vscodium-amulet-dragon
+  BINARY_NAME: vscodium-amulet-dragon
+  GH_REPO_PATH: ${{ github.repository }}
+  ORG_NAME: ${{ github.repository_owner }}
+  OS_NAME: windows
+  VSCODE_ARCH: x64
+  VSCODE_QUALITY: stable
+  CI_BUILD: 'no'
+  DISABLE_UPDATE: 'yes'
+  SHOULD_BUILD: 'yes'
+  SHOULD_BUILD_CLI: 'no'
+  SHOULD_BUILD_REH: 'no'
+  SHOULD_BUILD_REH_WEB: 'no'
+  npm_config_arch: x64
+  npm_config_target_arch: x64
+
+jobs:
+  build:
+    name: Build vscodium-amulet-dragon for Windows AMD64
+    runs-on: windows-2022
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11'
+
+      - name: Check .mycustom/brands/${{ env.MYAPP_VARIANT }} configuration and icon
+        run: |
+          node --test .mycustom/build/myapp.test.cjs
+          node .mycustom/build/myapp.cjs check
+
+      - name: Compile and package desktop application
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .mycustom/build/build-windows.sh
+
+      - name: Verify Windows executable and CLI
+        shell: pwsh
+        run: ./.mycustom/build/verify-windows.ps1
+
+      - name: Create ZIP and SHA-256 checksum
+        run: bash .mycustom/build/package-windows.sh
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ env.APP_NAME }}-win32-x64-${{ env.RELEASE_VERSION }}
+          path: |
+            assets/*.zip
+            assets/*.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
