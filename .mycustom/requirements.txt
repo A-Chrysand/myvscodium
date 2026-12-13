@@ -1,1 +1,2 @@
-# Python >= 3.10. Standard library only; Node.js is required for build checks.
+# Python >= 3.10. Node.js is required for build checks.
+Pillow>=12.2.0

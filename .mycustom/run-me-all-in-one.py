@@ -3,7 +3,7 @@
 import difflib
 from pathlib import Path
 
-from tools import brands, tui
+from tools import brands, icons, tui
 from tools.table import print_table
 
 
@@ -31,11 +31,11 @@ def select_brand():
 
 
 def read_icon():
-    print('请提供包含 PNG 图层的 Windows ICO，建议 256×256；各品牌不能使用完全相同的文件。')
-    path = Path(ask('输入或拖入 .ico 文件路径').strip('"\'')).expanduser()
-    if path.suffix.lower() != '.ico' or not path.is_file():
-        raise ValueError('找不到指定的 .ico 文件。')
-    return path.read_bytes()
+    print('PNG 自动生成多尺寸图标，建议至少 256×256；ICO 原样导入，各品牌图标不能重复。')
+    path = Path(ask('输入或拖入 .png 或 .ico 文件路径').strip('"\'')).expanduser()
+    if not path.is_file() or path.suffix.lower() not in ('.png', '.ico'):
+        raise ValueError('请选择有效的 .png 或 .ico 文件。')
+    return icons.render_ico(path) if path.suffix.lower() == '.png' else path.read_bytes()
 
 
 def review(changes):
@@ -49,6 +49,8 @@ def review(changes):
         print('修改' if path.exists() else '新建', path.relative_to(brands.ROOT))
         if path.suffix == '.ico':
             print(f'图标：{len(data):,} 字节')
+            if widths := icons.layer_widths(data):
+                print('图层宽度：' + ' / '.join(map(str, widths)) + ' px')
         elif path.exists():
             before = path.read_text(encoding='utf-8').splitlines()
             print('\n'.join(difflib.unified_diff(before, data.decode().splitlines(), n=0, lineterm='')))
@@ -94,6 +96,10 @@ def run(choice):
         print('正在检查所有品牌…', flush=True)
         brands.validate({})
         print('所有品牌配置、图标及工作流名称检查通过。')
+    elif choice == '6':
+        target = brands.BRANDS / select_brand() / 'app.ico'
+        print('将以当前 ICO 的最大图层重新生成全部尺寸，原有小图层会被替换。')
+        review({target: icons.render_ico(target)})
     else:
         print('请输入菜单中的编号。')
 
@@ -107,7 +113,7 @@ def main():
                 return
             if choice in tui.MENU:
                 tui.page(tui.MENU[choice][0])
-                if choice in ('2', '3', '4'):
+                if choice in ('2', '3', '4', '6'):
                     print('输入 :q 取消操作并返回主菜单。\n')
             run(choice)
         except Cancelled:

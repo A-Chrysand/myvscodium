@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 
 class BrandCliTest(unittest.TestCase):
     def setUp(self):
@@ -53,6 +55,40 @@ class BrandCliTest(unittest.TestCase):
         self.icon.write_bytes(b'invalid')
         self.assertIn('验证失败', self.cli(4, 'js', self.icon))
         self.assertEqual(target.read_bytes(), original + b'test')
+
+    def test_png_create_and_replace(self):
+        source = self.root / 'wide logo.PNG'
+        Image.new('RGBA', (512, 256), (255, 0, 0, 128)).save(source)
+        original = source.read_bytes()
+        output = self.cli(2, 'png-test', '', source, 'y')
+        self.assertIn('已保存', output)
+        target = self.brands / 'png-test/app.ico'
+        with Image.open(target) as ico:
+            sizes = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
+            self.assertEqual(ico.ico.sizes(), {(n, n) for n in sizes})
+            for n in sizes:
+                frame = ico.ico.getimage((n, n))
+                self.assertEqual(frame.getpixel((n // 2, 0))[3], 0)
+                self.assertEqual(frame.getpixel((n // 2, n // 2))[3], 128)
+        self.assertEqual(source.read_bytes(), original)
+        Image.new('RGB', (100, 100), 'blue').save(source)
+        self.assertIn('已保存', self.cli(4, 'png-test', source, 'y'))
+        with Image.open(target) as ico:
+            self.assertEqual(ico.getpixel((128, 128)), (0, 0, 255, 255))
+
+    def test_bad_png_and_rebuild(self):
+        target = self.brands / 'js/app.ico'
+        before = target.read_bytes()
+        source = self.root / 'broken.png'
+        source.write_bytes(b'not a PNG')
+        self.assertIn('无法解码', self.cli(4, 'js', source))
+        Image.new('RGBA', (256, 256)).save(source)
+        self.assertIn('完全透明', self.cli(4, 'js', source))
+        self.cli(6, 'js', 'n')
+        self.assertEqual(target.read_bytes(), before)
+        self.cli(6, 'js', 'y')
+        with Image.open(target) as ico:
+            self.assertEqual(len(ico.ico.sizes()), 10)
 
     def test_reject_collisions(self):
         self.assertIn('操作失败', self.cli(2, '../js'))

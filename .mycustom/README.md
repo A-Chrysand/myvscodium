@@ -11,11 +11,11 @@
 
 ## 交互式品牌管理
 
-在仓库根目录运行 `python .mycustom/run-me-all-in-one.py`。需要 Python 3.10+ 和 `.nvmrc` 指定的 Node.js，无第三方 Python 依赖。操作中输入 `:q` 返回菜单。
+使用 Python 3.10+ 和 `.nvmrc` 指定的 Node.js。在仓库根目录执行 `python -m pip install -r .mycustom/requirements.txt` 安装图标转换依赖 Pillow，再运行 `python .mycustom/run-me-all-in-one.py`。操作中输入 `:q` 返回菜单。
 
-- **创建品牌**：输入代号、应用名和独立 ICO。以 JS 为模板生成配置、独立 Windows ID 和手动构建工作流。保留 `js` 模板和 `clang` 基准品牌。
+- **创建品牌**：输入代号、应用名和独立 PNG 或 ICO。以 JS 为模板生成配置、独立 Windows ID 和手动构建工作流。保留 `js` 模板和 `clang` 基准品牌。
 - **修改 APP 信息**：同步应用、进程、CLI 和工作流名称变量，可单独修改 URL 协议及扩展目录。不会迁移用户数据。
-- **更换图标**：选择品牌后输入 `.ico` 文件路径。**检查全部**可单独运行配置测试。
+- **更换图标**：PNG 自动转换为多尺寸 ICO，已有 ICO 原样导入。**重建图标**可从当前品牌的 ICO 生成多尺寸版本。**检查全部**可单独运行配置测试。
 
 保存前会在临时目录执行 Node 测试，确认后才写入，不自动提交、推送或触发构建。新增品牌请同时提交 `brands/<代号>/` 和 `.github/workflows/ci-build-windows-myapp-<代号>.yml`。
 

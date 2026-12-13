@@ -7,6 +7,15 @@
 | `vscodium-js.exe` | [`.mycustom/brands/js/app.ico`](brands/js/app.ico) | CI - Build - Windows - MyApp JS |
 | `vscodium-clang.exe` | [`.mycustom/brands/clang/app.ico`](brands/clang/app.ico) | CI - Build - Windows - MyApp Clang |
 
+## 推荐：使用 CLI 导入 PNG 或重建 ICO
+
+在仓库根目录执行 `python -m pip install -r .mycustom/requirements.txt`，然后运行 `python .mycustom/run-me-all-in-one.py`。
+
+- **4 更换图标**：选择品牌，输入 PNG 路径（建议至少 256×256）。非正方形图片会按比例居中并透明补边，不会裁剪。直接输入 ICO 则原样保留。
+- **6 重建图标**：无需原始 PNG。读取品牌现有 ICO 的最大图层，重新生成所有尺寸，替换已有的手绘小图层。
+
+转换输出为 16、20、24、32、40、48、64、96、128、256 像素共十层。确认保存后只写入该品牌的 `app.ico`，无需将 PNG 或 Pillow 带到 CI。接下来直接执行第 3 节。以下第 1、2 节适用于手动替换 ICO。
+
 ## 1. 准备 ICO
 
 使用图标编辑器导出真正的 Windows ICO。建议包含一张 **256×256、以 PNG 编码**的透明图层，以及 16、32、48 像素等常用尺寸。检查每一层都是新图案，避免大图标已更新、小图标仍是旧图案。
